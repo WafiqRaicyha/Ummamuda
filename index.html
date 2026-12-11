@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umma Muda Indonesia | Aksi Nyata Dari Timur Indonesia</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Umma Muda Indonesia berkomitmen menghadirkan akses dasar air bersih, sanitasi yang layak, intervensi gizi terpadu, dan perlindungan inklusif bagi masyarakat di wilayah 3T dan pelosok Indonesia.">
+    <meta name="keywords" content="Umma Muda Indonesia, air bersih, sanitasi layak, penanganan stunting, gizi anak, disabilitas inklusif, Papua, NTB, NTT, Sulawesi, Bali, Maluku">
+    <meta name="author" content="Umma Muda Indonesia">
+    <link rel="icon" type="image/png" href="logo_umma_muda_indonesia.PNG">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ummamuda.id/">
+    <meta property="og:title" content="Umma Muda Indonesia | Aksi Nyata Dari Timur Indonesia">
+    <meta property="og:description" content="Menyambung asa dan memastikan hak-hak dasar masyarakat di pelosok negeri terpenuhi melalui akses air bersih, sanitasi, gizi, dan perlindungan disabilitas.">
+    <meta property="og:image" content="logo_umma_muda_indonesia.PNG">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Umma Muda Indonesia | Aksi Nyata Dari Timur Indonesia">
+    <meta name="twitter:description" content="Menyambung asa dan memastikan hak-hak dasar masyarakat di pelosok negeri terpenuhi melalui akses air bersih, sanitasi, gizi, dan perlindungan disabilitas.">
+    <meta name="twitter:image" content="logo_umma_muda_indonesia.PNG">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fdf2f9',
+                            100: '#fce4f4',
+                            600: '#cc0096',
+                            800: '#5c0948',
+                            900: '#4b0138',
+                        },
+                        accent: {
+                            400: '#ff33cc',
+                            500: '#fc00b9',
+                            600: '#cc0096',
+                        },
+                        offwhite: '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-offwhite text-gray-800 antialiased font-sans flex flex-col min-h-screen">
+
+    <!-- Header / Navbar -->
+    <header class="glass-nav sticky top-0 z-50 transition-all duration-300 border-b border-gray-100/80 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-3 group">
+                        <img src="logo_umma_muda_indonesia.png" onerror="this.onerror=null; this.src='logo_umma_muda_indonesia.PNG';" alt="Logo Umma Muda Indonesia" class="h-14 md:h-16 w-auto object-contain transition duration-300 group-hover:scale-105">
+                    </a>
+                </div>
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex space-x-6 lg:space-x-7 items-center">
+                    <a href="#beranda" class="text-gray-600 hover:text-primary-600 font-medium transition py-2 text-sm" data-i18n="nav_beranda">Beranda</a>
+                    <a href="#program" class="text-gray-600 hover:text-primary-600 font-medium transition py-2 text-sm" data-i18n="nav_program">Program</a>
+                    <a href="#wilayah" class="text-gray-600 hover:text-primary-600 font-medium transition py-2 text-sm" data-i18n="nav_wilayah">Fokus Wilayah</a>
+                    <a href="#galeri" class="text-gray-600 hover:text-primary-600 font-medium transition py-2 text-sm" data-i18n="nav_galeri">Galeri</a>
+                    <a href="#mitra" class="text-gray-600 hover:text-primary-600 font-medium transition py-2 text-sm" data-i18n="nav_mitra">Mitra</a>
+                    <a href="#kontak" class="text-gray-600 hover:text-primary-600 font-medium transition py-2 text-sm" data-i18n="nav_kontak">Kontak</a>
+
+                    <!-- CTA Button -->
+                    <a href="#kontak" class="bg-gradient-to-r from-primary-600 to-pink-600 hover:from-primary-700 hover:to-pink-700 text-white font-medium px-5 py-2 rounded-full text-xs shadow-sm hover:shadow-md transition duration-300 transform hover:-translate-y-0.5 inline-flex items-center gap-1.5">
+                        <span data-i18n="nav_cta">Kontak Kami</span>
+                        <i class="fas fa-arrow-right text-[10px]"></i>
+                    </a>
+
+                    <!-- Language Switcher (Paling Kanan) -->
+                    <button type="button" class="lang-toggle-btn lang-switcher-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gray-200/90 shadow-xs hover:border-[#D91B5C]/50 hover:bg-pink-50/30 hover:shadow-sm hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D91B5C] focus-visible:ring-offset-2 cursor-pointer" aria-label="Pilih Bahasa / Change Language" title="Pilih Bahasa / Change Language">
+                        <i class="fas fa-globe text-[#D91B5C] text-sm"></i>
+                        <span class="lang-code text-gray-800 font-bold text-xs tracking-wider">ID</span>
+                    </button>
+                </nav>
+
+                <!-- Mobile menu button & Mobile Language Switcher -->
+                <div class="md:hidden flex items-center gap-2.5">
+                    <button type="button" class="lang-toggle-btn lang-switcher-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-gray-200/90 shadow-xs hover:border-[#D91B5C]/50 hover:bg-pink-50/30 active:scale-95 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D91B5C] focus-visible:ring-offset-2 cursor-pointer" aria-label="Pilih Bahasa / Change Language" title="Pilih Bahasa / Change Language">
+                        <i class="fas fa-globe text-[#D91B5C] text-xs"></i>
+                        <span class="lang-code text-gray-800 font-bold text-[11px] tracking-wider">ID</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary-800 focus:outline-none p-2 rounded-lg hover:bg-gray-100 transition" aria-label="Toggle Menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-5 pt-3 pb-6 space-y-2">
+                <a href="#beranda" class="mobile-link block px-3.5 py-2.5 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition" data-i18n="nav_beranda">Beranda</a>
+                <a href="#program" class="mobile-link block px-3.5 py-2.5 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition" data-i18n="nav_program">Program</a>
+                <a href="#wilayah" class="mobile-link block px-3.5 py-2.5 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition" data-i18n="nav_wilayah">Fokus Wilayah</a>
+                <a href="#galeri" class="mobile-link block px-3.5 py-2.5 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition" data-i18n="nav_galeri">Galeri</a>
+                <a href="#mitra" class="mobile-link block px-3.5 py-2.5 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition" data-i18n="nav_mitra">Mitra</a>
+                <a href="#kontak" class="mobile-link block px-3.5 py-2.5 text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition" data-i18n="nav_kontak">Kontak</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- Hero Section -->
+        <section id="beranda" class="scroll-mt-24 relative bg-primary-900 text-white overflow-hidden py-24 lg:py-36">
+            <!-- Background Image & Overlay -->
+            <div class="absolute inset-0 z-0 overflow-hidden">
+                <img src="anak_papua.webp" onerror="this.onerror=null; this.src='anak_papua.jpg';" alt="Anak-anak Papua" class="w-full h-full object-cover object-center transform scale-105 transition-transform duration-1000 ease-out">
+                <!-- Dual Gradient Scrim Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-b from-primary-900/90 via-primary-900/80 to-primary-900/95 backdrop-blur-[1px]"></div>
+                <!-- Ambient Glow Highlight -->
+                <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-500/15 rounded-full blur-3xl pointer-events-none"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
+                <div class="w-full">
+                    <!-- Live Pill Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold tracking-wider uppercase mb-8 shadow-sm">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                        <span data-i18n="hero_badge">UMMA MUDA INDONESIA</span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6 drop-shadow-sm">
+                        <span data-i18n="hero_title1">Aksi Dari Timur Indonesia</span> <br>
+                        <span class="bg-gradient-to-r from-pink-300 via-accent-400 to-amber-300 bg-clip-text text-transparent" data-i18n="hero_title2">Langkah kecil untuk hidup yang lebih layak</span>
+                    </h1>
+
+                    <!-- Hero Subtitle -->
+                    <p class="text-base sm:text-lg lg:text-xl text-primary-100 mb-10 max-w-2xl mx-auto font-normal leading-relaxed text-gray-200" data-i18n="hero_desc">
+                        Berkomitmen menghadirkan akses dasar air bersih, sanitasi yang layak, intervensi gizi terpadu, dan perlindungan inklusif bagi saudara kita di wilayah 3T.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a href="#galeri" class="bg-gradient-to-r from-accent-500 to-pink-600 hover:from-accent-600 hover:to-pink-700 text-white px-8 py-3.5 rounded-full font-semibold text-base sm:text-lg transition shadow-lg shadow-pink-600/30 hover:shadow-xl hover:shadow-pink-600/40 transform hover:-translate-y-0.5 text-center inline-flex items-center justify-center gap-2 group" data-i18n="hero_btn1">
+                            <span>Lihat Dokumentasi</span>
+                            <i class="fas fa-arrow-right text-sm transform group-hover:translate-x-1 transition duration-300"></i>
+                        </a>
+                        <a href="#program" class="bg-white/10 hover:bg-white/20 border border-white/40 hover:border-white text-white px-8 py-3.5 rounded-full font-semibold text-base sm:text-lg transition shadow backdrop-blur-sm transform hover:-translate-y-0.5 text-center inline-flex items-center justify-center gap-2" data-i18n="hero_btn2">
+                            <span>Lihat Program</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Statistics Strip -->
+        <div class="relative z-20 max-w-5xl mx-auto px-4 -mt-10 sm:-mt-12 mb-12">
+            <div class="bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100/80 p-5 sm:p-7 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center transform transition duration-300 hover:shadow-2xl">
+                <!-- Stat 1 -->
+                <div class="flex flex-col items-center p-2 sm:p-3 border-r border-gray-100">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-pink-50 text-primary-600 flex items-center justify-center text-lg sm:text-xl mb-2 sm:mb-3">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-primary-900 font-serif tracking-tight">6</span>
+                    <span class="text-xs text-gray-500 font-medium mt-0.5" data-i18n="stat_regions_label">Wilayah Fokus</span>
+                </div>
+                <!-- Stat 2 -->
+                <div class="flex flex-col items-center p-2 sm:p-3 lg:border-r border-gray-100">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-lg sm:text-xl mb-2 sm:mb-3">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-primary-900 font-serif tracking-tight">4</span>
+                    <span class="text-xs text-gray-500 font-medium mt-0.5" data-i18n="stat_pillars_label">Pilar Utama</span>
+                </div>
+                <!-- Stat 3 -->
+                <div class="flex flex-col items-center p-2 sm:p-3 border-r border-gray-100">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg sm:text-xl mb-2 sm:mb-3">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-primary-900 font-serif tracking-tight">5.000+</span>
+                    <span class="text-xs text-gray-500 font-medium mt-0.5" data-i18n="stat_beneficiaries_label">Keluarga Terbantu</span>
+                </div>
+                <!-- Stat 4 -->
+                <div class="flex flex-col items-center p-2 sm:p-3">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg sm:text-xl mb-2 sm:mb-3">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-primary-900 font-serif tracking-tight">2</span>
+                    <span class="text-xs text-gray-500 font-medium mt-0.5" data-i18n="stat_partners_label">Mitra Global</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 Pillars Section -->
+        <section id="program" class="scroll-mt-24 py-16 lg:py-24 bg-offwhite relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16 reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-50 border border-pink-200 text-primary-700 text-xs font-semibold uppercase tracking-wider mb-3">
+                        <i class="fas fa-seedling text-accent-500"></i> <span data-i18n="pillar_badge">Pilar Intervensi</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-primary-900 mb-4" data-i18n="pillar_title">4 Pilar Program Utama</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-primary-600 to-accent-500 mx-auto rounded"></div>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed" data-i18n="pillar_desc">Inisiatif kami berfokus pada pendekatan holistik untuk menyelesaikan akar permasalahan di daerah sasaran melalui aksi nyata.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+                    <!-- Pillar 1 -->
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-blue-100 group relative overflow-hidden transform hover:-translate-y-1.5 reveal">
+                        <span class="absolute top-6 right-8 text-5xl sm:text-6xl font-black text-gray-100 group-hover:text-blue-50 transition-colors select-none font-serif">01</span>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-600 to-blue-500 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-blue-500/20 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-hand-holding-water"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 font-serif" data-i18n="pillar1_title">Air Bersih</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm sm:text-base" data-i18n="pillar1_desc">
+                            Membangun instalasi air bersih dan menerapkan teknologi filtrasi sederhana berbasis masyarakat untuk memastikan akses air minum yang aman dan berkelanjutan.
+                        </p>
+                        <div class="mt-6 w-12 h-1 bg-gradient-to-r from-cyan-500 to-blue-500 rounded group-hover:w-20 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-emerald-100 group relative overflow-hidden transform hover:-translate-y-1.5 reveal delay-100">
+                        <span class="absolute top-6 right-8 text-5xl sm:text-6xl font-black text-gray-100 group-hover:text-emerald-50 transition-colors select-none font-serif">02</span>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-emerald-500/20 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-restroom"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 font-serif" data-i18n="pillar2_title">Sanitasi Kemanusiaan</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm sm:text-base" data-i18n="pillar2_desc">
+                            Pengadaan fasilitas MCK yang layak serta edukasi masif terkait Perilaku Hidup Bersih dan Sehat (PHBS) untuk menekan angka penyakit menular.
+                        </p>
+                        <div class="mt-6 w-12 h-1 bg-gradient-to-r from-emerald-500 to-teal-500 rounded group-hover:w-20 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-amber-100 group relative overflow-hidden transform hover:-translate-y-1.5 reveal delay-200">
+                        <span class="absolute top-6 right-8 text-5xl sm:text-6xl font-black text-gray-100 group-hover:text-amber-50 transition-colors select-none font-serif">03</span>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-orange-500/20 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 font-serif" data-i18n="pillar3_title">Gizi & Tumbuh Kembang</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm sm:text-base" data-i18n="pillar3_desc">
+                            Pemberian intervensi gizi terpadu, pemantauan kesehatan ibu dan anak, serta program konkret pencegahan stunting secara komprehensif.
+                        </p>
+                        <div class="mt-6 w-12 h-1 bg-gradient-to-r from-amber-500 to-orange-500 rounded group-hover:w-20 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Pillar 4 -->
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-pink-100 group relative overflow-hidden transform hover:-translate-y-1.5 reveal delay-300">
+                        <span class="absolute top-6 right-8 text-5xl sm:text-6xl font-black text-gray-100 group-hover:text-pink-50 transition-colors select-none font-serif">04</span>
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary-600 to-pink-500 text-white flex items-center justify-center text-2xl mb-6 shadow-md shadow-pink-500/20 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-wheelchair"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3 font-serif" data-i18n="pillar4_title">Inklusi Disabilitas</h3>
+                        <p class="text-gray-600 leading-relaxed text-sm sm:text-base" data-i18n="pillar4_desc">
+                            Mendorong pemberdayaan ekonomi, penyediaan alat bantu aksesibilitas, serta advokasi hak-hak dasar bagi penyandang disabilitas di daerah terpencil.
+                        </p>
+                        <div class="mt-6 w-12 h-1 bg-gradient-to-r from-primary-600 to-pink-500 rounded group-hover:w-20 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Focus Areas Section -->
+        <section id="wilayah" class="scroll-mt-24 py-20 lg:py-28 bg-primary-900 text-white relative overflow-hidden">
+            <!-- Background mesh details -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <div class="h-full w-full bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]"></div>
+            </div>
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-accent-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16 reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-accent-300 text-xs font-semibold uppercase tracking-wider mb-3">
+                        <i class="fas fa-compass"></i> <span data-i18n="focus_badge">Jangkauan Intervensi</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4" data-i18n="focus_title">Wilayah Intervensi Fokus</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-accent-400 to-amber-300 mx-auto rounded"></div>
+                    <p class="mt-4 text-primary-100 max-w-2xl mx-auto text-base sm:text-lg font-light leading-relaxed" data-i18n="focus_desc">Mendedikasikan sumber daya pada titik-titik krusial di Indonesia Timur yang sangat membutuhkan akselerasi pembangunan dasar.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Area 1: Papua -->
+                    <div class="region-card bg-primary-800/90 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-primary-700/80 cursor-pointer transform hover:-translate-y-2 group reveal" data-region="papua">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="wilayah_papua.jpg" alt="Anak-anak Papua" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary-900 via-primary-900/40 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md w-9 h-9 rounded-full flex items-center justify-center text-white shadow">
+                                <i class="fas fa-map-marked-alt text-sm"></i>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-primary-950/70 backdrop-blur-md text-accent-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/10" data-i18n="focus1_tag">Titik Perintis</span>
+                            <h3 class="absolute bottom-4 left-6 text-2xl font-bold font-serif text-white group-hover:text-accent-300 transition" data-i18n="focus1_title">Papua</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-primary-100 text-sm leading-relaxed" data-i18n="focus1_desc">Titik mula pergerakan kami. Memfokuskan pada pembangunan sanitasi perintis dan penyediaan akses air di wilayah pedalaman.</p>
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-accent-400 group-hover:text-white text-xs font-semibold uppercase tracking-wider transition">
+                                <i class="fas fa-search-location"></i>
+                                <span data-i18n="modal_open_btn">Buka Peta Interaktif &rarr;</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Area 2: NTB -->
+                    <div class="region-card bg-primary-800/90 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-primary-700/80 cursor-pointer transform hover:-translate-y-2 group reveal delay-100" data-region="ntb">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="wilayah_ntb.jpg" alt="Anak-anak NTB" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary-900 via-primary-900/40 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md w-9 h-9 rounded-full flex items-center justify-center text-white shadow">
+                                <i class="fas fa-map-marked-alt text-sm"></i>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-primary-950/70 backdrop-blur-md text-accent-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/10" data-i18n="focus2_tag">Intervensi Gizi</span>
+                            <h3 class="absolute bottom-4 left-6 text-2xl font-bold font-serif text-white group-hover:text-accent-300 transition" data-i18n="focus2_title">Nusa Tenggara Barat (NTB)</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-primary-100 text-sm leading-relaxed" data-i18n="focus2_desc">Intervensi difokuskan pada penanganan gizi spesifik, penyediaan air bersih di daerah krisis air, dan penguatan kelompok rentan.</p>
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-accent-400 group-hover:text-white text-xs font-semibold uppercase tracking-wider transition">
+                                <i class="fas fa-search-location"></i>
+                                <span data-i18n="modal_open_btn">Buka Peta Interaktif &rarr;</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Area 3: NTT -->
+                    <div class="region-card bg-primary-800/90 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-primary-700/80 cursor-pointer transform hover:-translate-y-2 group reveal delay-200" data-region="ntt">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="wilayah_ntt.jpg" alt="Anak-anak NTT" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary-900 via-primary-900/40 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md w-9 h-9 rounded-full flex items-center justify-center text-white shadow">
+                                <i class="fas fa-map-marked-alt text-sm"></i>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-primary-950/70 backdrop-blur-md text-accent-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/10" data-i18n="focus3_tag">Sanitasi Komunal</span>
+                            <h3 class="absolute bottom-4 left-6 text-2xl font-bold font-serif text-white group-hover:text-accent-300 transition" data-i18n="focus3_title">Nusa Tenggara Timur (NTT)</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-primary-100 text-sm leading-relaxed" data-i18n="focus3_desc">Mengatasi tingginya angka stunting melalui kolaborasi lintas sektor serta pemenuhan infrastruktur sanitasi komunal yang adaptif.</p>
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-accent-400 group-hover:text-white text-xs font-semibold uppercase tracking-wider transition">
+                                <i class="fas fa-search-location"></i>
+                                <span data-i18n="modal_open_btn">Buka Peta Interaktif &rarr;</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Area 4: Sulawesi -->
+                    <div class="region-card bg-primary-800/90 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-primary-700/80 cursor-pointer transform hover:-translate-y-2 group reveal" data-region="sulawesi">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="wilayah_sulawesi.jpg" alt="Anak-anak Sulawesi" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary-900 via-primary-900/40 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md w-9 h-9 rounded-full flex items-center justify-center text-white shadow">
+                                <i class="fas fa-map-marked-alt text-sm"></i>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-primary-950/70 backdrop-blur-md text-accent-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/10" data-i18n="focus4_tag">Infrastruktur Pesisir</span>
+                            <h3 class="absolute bottom-4 left-6 text-2xl font-bold font-serif text-white group-hover:text-accent-300 transition" data-i18n="focus4_title">Sulawesi</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-primary-100 text-sm leading-relaxed" data-i18n="focus4_desc">Penguatan infrastruktur air bersih pesisir, penanganan stunting terpadu, dan pemberdayaan inklusif di wilayah Sulawesi Selatan dan sekitarnya.</p>
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-accent-400 group-hover:text-white text-xs font-semibold uppercase tracking-wider transition">
+                                <i class="fas fa-search-location"></i>
+                                <span data-i18n="modal_open_btn">Buka Peta Interaktif &rarr;</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Area 5: Bali -->
+                    <div class="region-card bg-primary-800/90 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-primary-700/80 cursor-pointer transform hover:-translate-y-2 group reveal delay-100" data-region="bali">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="wilayah_bali.jpg" alt="Anak-anak Bali" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary-900 via-primary-900/40 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md w-9 h-9 rounded-full flex items-center justify-center text-white shadow">
+                                <i class="fas fa-map-marked-alt text-sm"></i>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-primary-950/70 backdrop-blur-md text-accent-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/10" data-i18n="focus5_tag">Inklusi Berbasis Komunitas</span>
+                            <h3 class="absolute bottom-4 left-6 text-2xl font-bold font-serif text-white group-hover:text-accent-300 transition" data-i18n="focus5_title">Bali</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-primary-100 text-sm leading-relaxed" data-i18n="focus5_desc">Fokus pada pemberdayaan disabilitas berbasis komunitas, sanitasi ramah lingkungan, serta dukungan ketahanan pangan bagi keluarga rentan.</p>
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-accent-400 group-hover:text-white text-xs font-semibold uppercase tracking-wider transition">
+                                <i class="fas fa-search-location"></i>
+                                <span data-i18n="modal_open_btn">Buka Peta Interaktif &rarr;</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Area 6: Maluku -->
+                    <div class="region-card bg-primary-800/90 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 border border-primary-700/80 cursor-pointer transform hover:-translate-y-2 group reveal delay-200" data-region="maluku">
+                        <div class="h-52 overflow-hidden relative">
+                            <img src="wilayah_maluku.jpg" alt="Anak-anak Maluku" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-primary-900 via-primary-900/40 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-black/50 backdrop-blur-md w-9 h-9 rounded-full flex items-center justify-center text-white shadow">
+                                <i class="fas fa-map-marked-alt text-sm"></i>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-primary-950/70 backdrop-blur-md text-accent-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/10" data-i18n="focus6_tag">Filtrasi Kepulauan</span>
+                            <h3 class="absolute bottom-4 left-6 text-2xl font-bold font-serif text-white group-hover:text-accent-300 transition" data-i18n="focus6_title">Maluku</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-primary-100 text-sm leading-relaxed" data-i18n="focus6_desc">Menjangkau pulau-pulau terpencil dengan penyediaan sistem filtrasi air bersih, penanganan stunting kepulauan, dan aksesibilitas dasar.</p>
+                            <span class="mt-4 inline-flex items-center gap-1.5 text-accent-400 group-hover:text-white text-xs font-semibold uppercase tracking-wider transition">
+                                <i class="fas fa-search-location"></i>
+                                <span data-i18n="modal_open_btn">Buka Peta Interaktif &rarr;</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Modal Overlay -->
+        <div id="map-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity">
+            <div class="bg-white rounded-3xl w-full max-w-4xl shadow-2xl overflow-hidden flex flex-col relative transform scale-95 transition-transform duration-300 border border-gray-100" id="map-modal-content">
+                <!-- Header -->
+                <div class="flex justify-between items-center px-6 py-4 border-b border-gray-100 bg-gray-50/80">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-map-marked-alt text-primary-600"></i>
+                        <h3 class="text-lg sm:text-xl font-bold text-primary-900 font-serif" id="map-modal-title" data-i18n="modal_map_title">Peta Lokasi Intervensi</h3>
+                    </div>
+                    <button id="close-map-modal" class="text-gray-400 hover:text-red-500 transition focus:outline-none p-2 rounded-full hover:bg-gray-200/80" aria-label="Tutup Modal">
+                        <i class="fas fa-times text-lg"></i>
+                    </button>
+                </div>
+                <!-- Map Container -->
+                <div class="w-full h-[460px] sm:h-[520px] relative bg-gray-100">
+                    <div id="modal-map" class="absolute inset-0 z-0"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <section id="galeri" class="scroll-mt-24 py-24 bg-gradient-to-b from-white via-pink-50/20 to-white relative overflow-hidden">
+            <!-- Background Decorative Blobs -->
+            <div class="absolute top-1/4 right-0 w-80 h-80 bg-accent-200/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-1/4 left-0 w-80 h-80 bg-primary-100/30 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-14 gap-6 reveal">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200/80 text-primary-800 text-xs font-bold uppercase tracking-wider mb-3.5 shadow-sm">
+                            <i class="fab fa-instagram text-accent-500 text-sm"></i> @ummamudaindonesia
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-serif font-bold text-primary-950 mb-3" data-i18n="gallery_title">Galeri Kegiatan</h2>
+                        <div class="w-20 h-1 bg-gradient-to-r from-primary-800 to-accent-500 rounded-full mb-4"></div>
+                        <p class="text-gray-600 max-w-xl text-base leading-relaxed" data-i18n="gallery_desc">Dokumentasi aksi nyata dan rekam jejak terkini @ummamudaindonesia dalam merajut asa di pelosok Indonesia.</p>
+                    </div>
+                    <div>
+                        <a href="https://instagram.com/ummamudaindonesia" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-purple-700 via-pink-600 to-rose-500 hover:from-purple-800 hover:via-pink-700 hover:to-rose-600 text-white font-semibold px-6 py-3 rounded-full shadow-md hover:shadow-lg hover:shadow-pink-500/25 transition-all duration-300 text-sm group">
+                            <i class="fab fa-instagram text-lg group-hover:scale-125 transition-transform duration-300"></i>
+                            <span data-i18n="gallery_btn">Kunjungi Instagram</span>
+                            <i class="fas fa-arrow-up-right-from-square text-xs ml-0.5 opacity-80 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Instagram Posts Grid (3 Kolom Desktop, 2 Kolom Tablet, 1 Kolom Mobile) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Post 1 -->
+                    <a href="https://www.instagram.com/p/DeiayQbvDpQ/" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 block border border-gray-100 hover:border-pink-200 reveal">
+                        <div class="aspect-square bg-gray-100 overflow-hidden relative">
+                            <img src="ig_post_1.jpg" alt="Hentikan Perkawinan Anak, Lindungi Masa Depan" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <!-- Instagram Badge Indicator -->
+                            <div class="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-white w-9 h-9 rounded-full flex items-center justify-center text-sm shadow-md group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 transition-all duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5">
+                                <span class="text-accent-300 text-[11px] font-bold uppercase tracking-wider mb-1 inline-block w-fit px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-xs" data-i18n="gal1_tag">Hak Anak & Perempuan</span>
+                                <h4 class="text-white text-base font-bold line-clamp-2 leading-snug group-hover:text-accent-200 transition" data-i18n="gal1_title">Hentikan Perkawinan Anak, Lindungi Masa Depan</h4>
+                                <p class="text-gray-300 text-xs mt-1.5 line-clamp-2 leading-relaxed" data-i18n="gal1_desc">Setiap anak perempuan berhak belajar, bermimpi, dan bertumbuh di lingkungan yang aman serta mendukung.</p>
+                                <div class="mt-3 flex items-center text-xs text-pink-300 group-hover:text-white font-medium transition">
+                                    <i class="fab fa-instagram mr-1.5 text-accent-400"></i>
+                                    <span data-i18n="gal_link_text">Lihat di Instagram</span>
+                                    <i class="fas fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Post 2 -->
+                    <a href="https://www.instagram.com/p/DegywKJD_Tv/" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 block border border-gray-100 hover:border-pink-200 reveal delay-100">
+                        <div class="aspect-square bg-gray-100 overflow-hidden relative">
+                            <img src="ig_post_2.jpg" alt="Kolaborasi Sistem Kesehatan Global yang Inklusif" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <!-- Instagram Badge Indicator -->
+                            <div class="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-white w-9 h-9 rounded-full flex items-center justify-center text-sm shadow-md group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 transition-all duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5">
+                                <span class="text-accent-300 text-[11px] font-bold uppercase tracking-wider mb-1 inline-block w-fit px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-xs" data-i18n="gal2_tag">Kesehatan Global</span>
+                                <h4 class="text-white text-base font-bold line-clamp-2 leading-snug group-hover:text-accent-200 transition" data-i18n="gal2_title">Kolaborasi Sistem Kesehatan Global yang Inklusif</h4>
+                                <p class="text-gray-300 text-xs mt-1.5 line-clamp-2 leading-relaxed" data-i18n="gal2_desc">Menyuarakan aspirasi masyarakat sipil dalam reformasi arsitektur kesehatan dunia yang adil dan responsif.</p>
+                                <div class="mt-3 flex items-center text-xs text-pink-300 group-hover:text-white font-medium transition">
+                                    <i class="fab fa-instagram mr-1.5 text-accent-400"></i>
+                                    <span data-i18n="gal_link_text">Lihat di Instagram</span>
+                                    <i class="fas fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Post 3 -->
+                    <a href="https://www.instagram.com/p/DeVv7YRj_fM/" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 block border border-gray-100 hover:border-pink-200 reveal delay-200">
+                        <div class="aspect-square bg-gray-100 overflow-hidden relative">
+                            <img src="ig_post_6.jpg" alt="Sesi Kolaborasi & Pembelajaran Digital" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <!-- Instagram Badge Indicator -->
+                            <div class="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-white w-9 h-9 rounded-full flex items-center justify-center text-sm shadow-md group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 transition-all duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5">
+                                <span class="text-accent-300 text-[11px] font-bold uppercase tracking-wider mb-1 inline-block w-fit px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-xs" data-i18n="gal3_tag">Kolaborasi</span>
+                                <h4 class="text-white text-base font-bold line-clamp-2 leading-snug group-hover:text-accent-200 transition" data-i18n="gal3_title">Sesi Kolaborasi & Pembelajaran Digital</h4>
+                                <p class="text-gray-300 text-xs mt-1.5 line-clamp-2 leading-relaxed" data-i18n="gal3_desc">Terhubung dan bertukar ide dari mana saja untuk memperkuat dampak positif bagi masyarakat luas.</p>
+                                <div class="mt-3 flex items-center text-xs text-pink-300 group-hover:text-white font-medium transition">
+                                    <i class="fab fa-instagram mr-1.5 text-accent-400"></i>
+                                    <span data-i18n="gal_link_text">Lihat di Instagram</span>
+                                    <i class="fas fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Post 4 -->
+                    <a href="https://www.instagram.com/p/DeTXbrZj1nx/" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 block border border-gray-100 hover:border-pink-200 reveal">
+                        <div class="aspect-square bg-gray-100 overflow-hidden relative">
+                            <img src="ig_post_5.jpg" alt="Kick-Off Inclusive Seed Fund (ISF) 2026" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <!-- Instagram Badge Indicator -->
+                            <div class="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-white w-9 h-9 rounded-full flex items-center justify-center text-sm shadow-md group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 transition-all duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5">
+                                <span class="text-accent-300 text-[11px] font-bold uppercase tracking-wider mb-1 inline-block w-fit px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-xs" data-i18n="gal4_tag">Program ISF</span>
+                                <h4 class="text-white text-base font-bold line-clamp-2 leading-snug group-hover:text-accent-200 transition" data-i18n="gal4_title">Kick-Off Inclusive Seed Fund (ISF) 2026</h4>
+                                <p class="text-gray-300 text-xs mt-1.5 line-clamp-2 leading-relaxed" data-i18n="gal4_desc">Langkah awal kolaborasi bersama Nathan's Foundation dalam mendanai inisiatif dampak sosial yang inklusif.</p>
+                                <div class="mt-3 flex items-center text-xs text-pink-300 group-hover:text-white font-medium transition">
+                                    <i class="fab fa-instagram mr-1.5 text-accent-400"></i>
+                                    <span data-i18n="gal_link_text">Lihat di Instagram</span>
+                                    <i class="fas fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Post 5 -->
+                    <a href="https://www.instagram.com/p/DeLmYrDj71t/" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 block border border-gray-100 hover:border-pink-200 reveal delay-100">
+                        <div class="aspect-square bg-gray-100 overflow-hidden relative">
+                            <img src="ig_post_4.jpg" alt="Dukungan Tumbuh Tanpa Membatasi" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <!-- Instagram Badge Indicator -->
+                            <div class="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-white w-9 h-9 rounded-full flex items-center justify-center text-sm shadow-md group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 transition-all duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5">
+                                <span class="text-accent-300 text-[11px] font-bold uppercase tracking-wider mb-1 inline-block w-fit px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-xs" data-i18n="gal5_tag">Pemberdayaan</span>
+                                <h4 class="text-white text-base font-bold line-clamp-2 leading-snug group-hover:text-accent-200 transition" data-i18n="gal5_title">Dukungan Tumbuh Tanpa Membatasi</h4>
+                                <p class="text-gray-300 text-xs mt-1.5 line-clamp-2 leading-relaxed" data-i18n="gal5_desc">Memberikan ruang eksplorasi dan kebebasan belajar bagi penyandang disabilitas untuk membangun rasa percaya diri.</p>
+                                <div class="mt-3 flex items-center text-xs text-pink-300 group-hover:text-white font-medium transition">
+                                    <i class="fab fa-instagram mr-1.5 text-accent-400"></i>
+                                    <span data-i18n="gal_link_text">Lihat di Instagram</span>
+                                    <i class="fas fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Post 6 -->
+                    <a href="https://www.instagram.com/p/DeLmYMOD8s5/" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 block border border-gray-100 hover:border-pink-200 reveal delay-200">
+                        <div class="aspect-square bg-gray-100 overflow-hidden relative">
+                            <img src="ig_post_3.jpg" alt="Aktivitas Harian Adalah Hak Semua Orang" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 ease-out">
+                            <!-- Instagram Badge Indicator -->
+                            <div class="absolute top-3.5 right-3.5 bg-black/60 backdrop-blur-md text-white w-9 h-9 rounded-full flex items-center justify-center text-sm shadow-md group-hover:scale-110 group-hover:bg-gradient-to-tr group-hover:from-amber-500 group-hover:via-pink-500 group-hover:to-purple-600 transition-all duration-300">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-90 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5">
+                                <span class="text-accent-300 text-[11px] font-bold uppercase tracking-wider mb-1 inline-block w-fit px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-xs" data-i18n="gal6_tag">Aksesibilitas</span>
+                                <h4 class="text-white text-base font-bold line-clamp-2 leading-snug group-hover:text-accent-200 transition" data-i18n="gal6_title">Aktivitas Harian Adalah Hak Semua Orang</h4>
+                                <p class="text-gray-300 text-xs mt-1.5 line-clamp-2 leading-relaxed" data-i18n="gal6_desc">Menghapus hambatan agar setiap individu bebas beraktivitas, berkumpul, dan menikmati ruang publik setara.</p>
+                                <div class="mt-3 flex items-center text-xs text-pink-300 group-hover:text-white font-medium transition">
+                                    <i class="fab fa-instagram mr-1.5 text-accent-400"></i>
+                                    <span data-i18n="gal_link_text">Lihat di Instagram</span>
+                                    <i class="fas fa-arrow-up-right-from-square text-[10px] ml-1.5 opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mitra & Pendukung Section -->
+        <section id="mitra" class="scroll-mt-24 py-24 bg-gradient-to-b from-white via-pink-50/20 to-gray-50/80 relative overflow-hidden">
+            <!-- Subtle Background Accents -->
+            <div class="absolute inset-0 opacity-[0.03] pointer-events-none">
+                <div class="h-full w-full bg-[radial-gradient(#4b0138_1px,transparent_1px)] [background-size:24px_24px]"></div>
+            </div>
+            <div class="absolute -top-24 right-1/4 w-80 h-80 bg-accent-100/30 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 left-1/4 w-80 h-80 bg-primary-100/25 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-14 reveal">
+                    <span class="text-primary-800 font-bold uppercase tracking-widest text-xs mb-2 block" data-i18n="mitra_badge">Dukungan Lintas Sektor</span>
+                    <h2 class="text-3xl md:text-5xl font-serif font-bold text-primary-950 mb-3" data-i18n="mitra_title">Mitra & Pendukung</h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary-800 to-accent-500 mx-auto rounded-full mb-4"></div>
+                    <p class="text-gray-600 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed" data-i18n="mitra_desc">Kolaborasi strategis demi mewujudkan pembangunan inklusif dan berkelanjutan di Indonesia.</p>
+                </div>
+
+                <div class="flex justify-center reveal delay-100">
+                    <!-- Strategic Partners Card -->
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 md:p-12 shadow-xl shadow-gray-200/60 hover:shadow-2xl hover:shadow-pink-900/5 transition-all duration-300 transform hover:-translate-y-1 max-w-5xl w-full mx-4 border border-gray-100 hover:border-pink-200/80 flex flex-col items-center justify-center text-center">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-pink-50 to-purple-50 border border-pink-200 text-primary-900 text-xs font-bold uppercase tracking-wider mb-8 shadow-xs">
+                            <i class="fas fa-handshake text-accent-600"></i>
+                            <span data-i18n="mitra_strategic">Strategic / Program Partner</span>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full">
+                            <!-- Nathan's Foundation -->
+                            <div class="p-4 sm:p-5 rounded-2xl bg-gray-50/70 hover:bg-pink-50/30 border border-gray-100 hover:border-pink-200 transition duration-300 flex items-center justify-center h-24 sm:h-28 w-full">
+                                <img src="logo_nathansfoundation.png" alt="Nathan's Foundation" class="h-12 sm:h-14 md:h-16 max-w-full w-auto object-contain hover:scale-105 transition duration-300">
+                            </div>
+                            <!-- Australian Government -->
+                            <div class="p-4 sm:p-5 rounded-2xl bg-gray-50/70 hover:bg-pink-50/30 border border-gray-100 hover:border-pink-200 transition duration-300 flex items-center justify-center h-24 sm:h-28 w-full">
+                                <img src="logo_kedutaan_australian.png" alt="Australian Government" class="h-12 sm:h-14 md:h-16 max-w-full w-auto object-contain hover:scale-105 transition duration-300">
+                            </div>
+                            <!-- Pemerintah Kabupaten Teluk Bintuni -->
+                            <div class="p-4 sm:p-5 rounded-2xl bg-gray-50/70 hover:bg-pink-50/30 border border-gray-100 hover:border-pink-200 transition duration-300 flex items-center justify-center h-24 sm:h-28 w-full">
+                                <img src="logo_kabupaten_teluk_bintuni.png" alt="Pemerintah Kabupaten Teluk Bintuni" class="h-12 sm:h-14 md:h-16 max-w-full w-auto object-contain hover:scale-105 transition duration-300">
+                            </div>
+                            <!-- Plan International -->
+                            <div class="p-4 sm:p-5 rounded-2xl bg-gray-50/70 hover:bg-pink-50/30 border border-gray-100 hover:border-pink-200 transition duration-300 flex items-center justify-center h-24 sm:h-28 w-full">
+                                <img src="logo_plan.png" alt="Plan International - Sampai semua setara" class="h-12 sm:h-14 md:h-16 max-w-full w-auto object-contain hover:scale-105 transition duration-300">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="kontak" class="scroll-mt-24 bg-gray-950 text-gray-300 relative border-t border-gray-800">
+        <!-- Top Gradient Accent Bar -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-primary-800 via-accent-500 to-primary-700"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+                <!-- Branding -->
+                <div>
+                    <span class="font-bold text-2xl text-white font-serif tracking-wide block mb-1">Umma Muda Indonesia</span>
+                    <span class="text-xs text-accent-400 font-medium block mb-4" data-i18n="footer_initiative">Sebuah Inisiatif dari Perempuan Muda Indonesia</span>
+                    <p class="text-sm text-gray-400 mb-6 leading-relaxed" data-i18n="footer_desc">
+                        Hadir untuk menyambung asa dan memastikan hak-hak dasar masyarakat di pelosok negeri terpenuhi.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="https://instagram.com/ummamudaindonesia" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-gray-900 border border-gray-800 flex items-center justify-center hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:text-white transition duration-300 text-gray-400 shadow-sm">
+                            <i class="fab fa-instagram text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-semibold mb-5 uppercase text-xs tracking-wider border-b border-gray-800 pb-2 inline-block" data-i18n="footer_links">Navigasi</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#beranda" class="text-gray-400 hover:text-accent-400 transition flex items-center gap-2" data-i18n="nav_beranda"><i class="fas fa-chevron-right text-[10px] text-gray-600"></i>Beranda</a></li>
+                        <li><a href="#program" class="text-gray-400 hover:text-accent-400 transition flex items-center gap-2" data-i18n="nav_program"><i class="fas fa-chevron-right text-[10px] text-gray-600"></i>Program</a></li>
+                        <li><a href="#wilayah" class="text-gray-400 hover:text-accent-400 transition flex items-center gap-2" data-i18n="nav_wilayah"><i class="fas fa-chevron-right text-[10px] text-gray-600"></i>Fokus Wilayah</a></li>
+                        <li><a href="#galeri" class="text-gray-400 hover:text-accent-400 transition flex items-center gap-2" data-i18n="nav_galeri"><i class="fas fa-chevron-right text-[10px] text-gray-600"></i>Dokumentasi</a></li>
+                        <li><a href="#mitra" class="text-gray-400 hover:text-accent-400 transition flex items-center gap-2" data-i18n="nav_mitra"><i class="fas fa-chevron-right text-[10px] text-gray-600"></i>Mitra</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-semibold mb-5 uppercase text-xs tracking-wider border-b border-gray-800 pb-2 inline-block" data-i18n="footer_contact_title">Kontak</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-start">
+                            <div class="w-8 h-8 rounded-lg bg-primary-950 border border-primary-800 flex items-center justify-center mr-3 flex-shrink-0 text-accent-400">
+                                <i class="fas fa-envelope text-xs"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] text-gray-400 uppercase tracking-wider block font-semibold" data-i18n="contact_email_label">Email</span>
+                                <a href="mailto:ummamudaindo@gmail.com" class="text-gray-200 hover:text-accent-400 hover:underline transition font-medium text-xs sm:text-sm break-all">ummamudaindo@gmail.com</a>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-8 h-8 rounded-lg bg-primary-950 border border-primary-800 flex items-center justify-center mr-3 flex-shrink-0 text-accent-400">
+                                <i class="fas fa-phone-alt text-xs"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] text-gray-400 uppercase tracking-wider block font-semibold" data-i18n="contact_phone_label">No. HP / WhatsApp</span>
+                                <a href="https://wa.me/6282198950801" target="_blank" rel="noopener noreferrer" class="text-gray-200 hover:text-accent-400 hover:underline transition font-medium inline-flex items-center gap-1.5 text-xs sm:text-sm">
+                                    <span>+62 821-9895-0801</span>
+                                    <i class="fas fa-external-link-alt text-[10px] opacity-70"></i>
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Secretariat Column (Di Samping Kontak) -->
+                <div>
+                    <h4 class="text-white font-semibold mb-5 uppercase text-xs tracking-wider border-b border-gray-800 pb-2 inline-block" data-i18n="footer_secretariat_title">Daftar Sekretariat</h4>
+                    <ul class="space-y-3 text-xs text-gray-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-map-marker-alt text-accent-400 mt-0.5 text-[11px] flex-shrink-0"></i>
+                            <span data-i18n="footer_sec_sulsel"><strong class="text-white font-medium">Pangkep, Maros &amp; Gowa</strong> (Sulawesi Selatan)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-map-marker-alt text-accent-400 mt-0.5 text-[11px] flex-shrink-0"></i>
+                            <span data-i18n="footer_sec_ntt"><strong class="text-white font-medium">Kupang</strong> (Nusa Tenggara Timur)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-map-marker-alt text-accent-400 mt-0.5 text-[11px] flex-shrink-0"></i>
+                            <span data-i18n="footer_sec_papua_barat"><strong class="text-white font-medium">Teluk Bintuni &amp; Manokwari</strong> (Papua Barat)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fas fa-map-marker-alt text-accent-400 mt-0.5 text-[11px] flex-shrink-0"></i>
+                            <span data-i18n="footer_sec_papua_daya"><strong class="text-white font-medium">Sorong</strong> (Papua Barat Daya)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+                <p data-i18n="footer_copyright">&copy; 2024 Umma Muda Indonesia Hak Cipta Dilindungi.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-gray-300 transition" data-i18n="footer_privacy">Kebijakan Privasi</a>
+                    <a href="#" class="hover:text-gray-300 transition" data-i18n="footer_terms">Syarat & Ketentuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Floating Button -->
+    <button id="back-to-top" aria-label="Kembali ke atas" class="w-12 h-12 rounded-full bg-gradient-to-tr from-primary-800 to-accent-600 text-white shadow-xl hover:shadow-primary-700/50 hover:scale-110 active:scale-95 transition-all flex items-center justify-center focus:outline-none">
+        <i class="fas fa-arrow-up text-base"></i>
+    </button>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
